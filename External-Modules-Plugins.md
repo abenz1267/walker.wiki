@@ -69,3 +69,5 @@ You can also add external modules without writing a plugin, f.e.:
 ```
 
 This will execute `src` on input, take the result and transform the `cmd` accordingly. So in that example selecting an entry will run the `cmd`, in this case f.e. `xdg-open file:///home/andrej/somefile.md`.
+
+The result needs to be a line-separated list. `fd` returns a line-separated list of results it found. Walker will create an entry for every resulting item.
