@@ -56,3 +56,16 @@ type Entry struct {
 ```
 
 Example Plugin: https://github.com/abenz1267/walker/blob/master/rink.example.plugin.cjs
+
+You can also add external modules without writing a plugin, f.e.:
+
+```json
+{
+  "name": "filesystem",
+  "prefix": "/",
+  "src": "fd --base-directory /home/andrej/ %TERM%",
+  "cmd": "xdg-open file:///home/andrej/%RESULT%"
+}
+```
+
+This will execute `src` on input, take the result and transform the `cmd` accordingly. So in that example selecting an entry will run the `cmd`, in this case f.e. `xdg-open file:///home/andrej/somefile.md`.
