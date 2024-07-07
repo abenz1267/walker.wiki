@@ -11,6 +11,9 @@ This is a list of all available configuration values in json (incl. examples):
   "show_initial_entries": true, // show application entries without any input
   "fullscreen": false, // make walker fullscreen
   "scrollbar_policy": "automatic", // GTK scrollbar policy: never, always, automatic, external
+  "websearch": {
+   "engines": ["google", "duckduckgo", "ecosia", "yandex"]
+  },
   "hyprland": {
     "context_aware_history": false // consider open windows when calculating score. open window => lower score
   },
