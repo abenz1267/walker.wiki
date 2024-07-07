@@ -21,7 +21,8 @@ This is a list of all available configuration values in json (incl. examples):
     "discord;internet messenger": "1", // Format for custom special labels is: `"<entry label>;<entry sub>": "<special label>"`.
   },
   "applications": {
-    "enable_cache": false // cache parsed desktop files.
+    "enable_cache": false, // cache parsed desktop files.
+    "ignore_actions": false,
   },
   "activation_mode": {
     "disabled": false, // disable mode altogether
