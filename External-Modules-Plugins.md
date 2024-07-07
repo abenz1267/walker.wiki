@@ -69,7 +69,9 @@ You can also add external modules without writing a plugin, f.e.:
 ```
 
 **IMPORTANT**
+
 If `src` doesn't contain `%TERM%` the input will be passed to the src via stdin.
+
 If `cmd` doesn't contain `%RESULT%` the result will be passed to the cmd via stdin.
 
 This will execute `src` on input, take the result and transform the `cmd` accordingly. So in that example selecting an entry will run the `cmd`, in this case f.e. `xdg-open file:///home/andrej/somefile.md`.
