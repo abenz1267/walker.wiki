@@ -9,6 +9,7 @@ This is a list of all available configuration values in json (incl. examples):
   "ssh_host_file": "", // location of your ssh-host file, defaults to `~/.ssh/known_hosts`
   "enable_typeahead": false, // enables the typeahead functionality
   "show_initial_entries": true, // show application entries without any input
+  "disable_up_history": false, // disable history when pressing up-arrow in top position
   "fullscreen": false, // make walker fullscreen
   "scrollbar_policy": "automatic", // GTK scrollbar policy: never, always, automatic, external
   "websearch": {
