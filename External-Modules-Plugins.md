@@ -20,6 +20,7 @@ type Module struct {
 	SpecialLabel      string `json:"special_label,omitempty"` // special label for activation mode
 	History           bool   `json:"history,omitempty"` // include in history or not
 	SwitcherExclusive bool   `json:"switcher_exclusive,omitempty"` // module only available via switcher
+        Terminal          bool   `json:"terminal,omitempty"` // run commands from module in terminal
 }
 ```
 
