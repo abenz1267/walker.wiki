@@ -15,6 +15,8 @@ The definition for a module is:
 type Module struct {
 	Prefix            string `json:"prefix,omitempty"` // prefix for module
 	Name              string `json:"name,omitempty"` // module name
+	SrcOnce           string `json:"src_once,omitempty"` // cmd that will run on start
+	SrcOnceRefresh    string `json:"src_once_refresh,omitempty"` // set to avoid potentially stale data when running as service
 	Src               string `json:"src,omitempty"` // cmd that will be run on input
 	Cmd               string `json:"cmd,omitempty"` // cmd that will be run on selection
 	SpecialLabel      string `json:"special_label,omitempty"` // special label for activation mode
@@ -72,6 +74,8 @@ You can also add external modules without writing a plugin, f.e.:
 This will execute `src` on input, take the result and transform the `cmd` accordingly. So in that example selecting an entry will run the `cmd`, in this case f.e. `xdg-open file:///home/andrej/somefile.md`.
 
 The result needs to be a line-separated list. `fd` returns a line-separated list of results it found. Walker will create an entry for every resulting item.
+
+**If you don't need to run the src on input, use `src_once`. This is load and cache the output on start.**
 
 
 **IMPORTANT**
