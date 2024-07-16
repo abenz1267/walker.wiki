@@ -75,7 +75,7 @@ This will execute `src` on input, take the result and transform the `cmd` accord
 
 The result needs to be a line-separated list. `fd` returns a line-separated list of results it found. Walker will create an entry for every resulting item.
 
-**If you don't need to run the src on input, use `src_once`. This is load and cache the output on start.**
+**If you don't need to run the src on input, use `src_once`. This will load and cache the output on start.**
 
 
 **IMPORTANT**
