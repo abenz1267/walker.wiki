@@ -5,6 +5,7 @@ This is a list of all available configuration values in json (incl. examples):
   "placeholder": "Search...", // Placeholder-Text displayed in the input
   "ignore_mouse": false, // ignore mouse interactions like hover and clicks
   "terminal": "foot", // terminal cmd to use
+  "force_keyboard_focus": true, // as it says
   "shell_config": "/home/andrej/.zshrc", // location of your shell's configuration file
   "ssh_host_file": "", // location of your ssh-host file, defaults to `~/.ssh/known_hosts`
   "enable_typeahead": false, // enables the typeahead functionality
