@@ -19,6 +19,7 @@ type Module struct {
 	SrcOnceRefresh    string `json:"src_once_refresh,omitempty"` // set to avoid potentially stale data when running as service
 	Src               string `json:"src,omitempty"` // cmd that will be run on input
 	Cmd               string `json:"cmd,omitempty"` // cmd that will be run on selection
+	CmdAlt            string `json:"cmd_alt,omitempty"` // cmd that will be run on alt+enter
 	SpecialLabel      string `json:"special_label,omitempty"` // special label for activation mode
 	History           bool   `json:"history,omitempty"` // include in history or not
 	SwitcherExclusive bool   `json:"switcher_exclusive,omitempty"` // module only available via switcher
