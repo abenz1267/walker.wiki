@@ -20,6 +20,8 @@ type Module struct {
 	Src               string `json:"src,omitempty"` // cmd that will be run on input
 	Cmd               string `json:"cmd,omitempty"` // cmd that will be run on selection
 	CmdAlt            string `json:"cmd_alt,omitempty"` // cmd that will be run on alt+enter
+    CmdToScript       bool   `json:"cmd_to_script,omitempty"` // will create content of `cmd` as bash script to be used
+    CmdAltToScript    bool   `json:"cmd_alt_to_script,omitempty"` // equivalent for cmd_alt
 	SpecialLabel      string `json:"special_label,omitempty"` // special label for activation mode
 	History           bool   `json:"history,omitempty"` // include in history or not
 	SwitcherExclusive bool   `json:"switcher_exclusive,omitempty"` // module only available via switcher
