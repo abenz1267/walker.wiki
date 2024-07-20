@@ -1,3 +1,5 @@
+Config can be written in toml, json or yaml.
+
 All config options:
 
 ```go
