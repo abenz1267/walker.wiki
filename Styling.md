@@ -3,71 +3,46 @@ All relevant css ids/classes:
 ```css
 * {
 }
-
 #window {
 }
-
 #box {
 }
-
+#password {
+}
 #searchwrapper {
 }
-
 #search {
 }
-
-#typeahead {
-}
-
-#spinner {
-}
-
-#spinner.visible {
-}
-
-#typeahead {
-}
-
 #search placeholder {
 }
-
+#typeahead {
+}
+#spinner {
+}
+#spinner.visible {
+}
 #list {
 }
-
-row {
+row:selected {
 }
-
 .item {
 }
-
 .icon {
 }
-
 .textwrapper {
 }
-
 .label {
 }
-
 .sub {
 }
-
 .activationlabel {
 }
-
-/* when AM is enabled */
 .activation .activationlabel {
 }
-
 .activation .textwrapper {
 }
-
 .activation .icon {
 }
-
 .activation .search {
 }
-
-/* when foreterminal is enabled */
-#window.forceterminal {}
 ```
