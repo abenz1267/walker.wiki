@@ -14,19 +14,36 @@ type Config struct {
 	Disabled       []string          `mapstructure:"disabled"`
 	Plugins        []Plugin          `mapstructure:"plugins"`
 	Builtins       Builtins          `mapstructure:"builtins"`
+
+	// internal
+	IsService bool     `mapstructure:"-"`
+	Enabled   []string `mapstructure:"-"`
 }
 
 type Builtins struct {
-	Applications Applications `mapstructure:"applications"`
-	Clipboard    Clipboard    `mapstructure:"clipboard"`
-	Commands     Commands     `mapstructure:"commands"`
-	Emojis       Emojis       `mapstructure:"emojis"`
-	Finder       Finder       `mapstructure:"finder"`
-	Hyprland     Hyprland     `mapstructure:"hyprland"`
-	Runner       Runner       `mapstructure:"runner"`
-	SSH          SSH          `mapstructure:"ssh"`
-	Switcher     Switcher     `mapstructure:"switcher"`
-	Websearch    Websearch    `mapstructure:"websearch"`
+	Applications   Applications   `mapstructure:"applications"`
+	Clipboard      Clipboard      `mapstructure:"clipboard"`
+	Commands       Commands       `mapstructure:"commands"`
+	CustomCommands CustomCommands `mapstructure:"custom_commands"`
+	Emojis         Emojis         `mapstructure:"emojis"`
+	Finder         Finder         `mapstructure:"finder"`
+	Hyprland       Hyprland       `mapstructure:"hyprland"`
+	Runner         Runner         `mapstructure:"runner"`
+	SSH            SSH            `mapstructure:"ssh"`
+	Switcher       Switcher       `mapstructure:"switcher"`
+	Websearch      Websearch      `mapstructure:"websearch"`
+}
+
+type CustomCommands struct {
+	GeneralModule `mapstructure:",squash"`
+	Commands      []CustomCommand `mapstructure:"commands"`
+}
+
+type CustomCommand struct {
+	Name     string `mapstructure:"name"`
+	Cmd      string `mapstructure:"cmd"`
+	CmdAlt   string `mapstructure:"cmd_alt"`
+	Terminal bool   `mapstructure:"terminal"`
 }
 
 type GeneralModule struct {
@@ -56,6 +73,7 @@ type Emojis struct {
 type SSH struct {
 	GeneralModule `mapstructure:",squash"`
 	HostFile      string `mapstructure:"host_file"`
+	ConfigFile    string `mapstructure:"config_file"`
 }
 
 type Websearch struct {
@@ -102,6 +120,7 @@ type Plugin struct {
 	Cmd            string `mapstructure:"cmd"`
 	CmdAlt         string `mapstructure:"cmd_alt"`
 	Terminal       bool   `mapstructure:"terminal"`
+	KeepSort       bool   `mapstructure:"keep_sort"`
 }
 
 type Search struct {
