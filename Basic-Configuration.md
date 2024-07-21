@@ -34,18 +34,6 @@ type Builtins struct {
 	Websearch      Websearch      `mapstructure:"websearch"`
 }
 
-type CustomCommands struct {
-	GeneralModule `mapstructure:",squash"`
-	Commands      []CustomCommand `mapstructure:"commands"`
-}
-
-type CustomCommand struct {
-	Name     string `mapstructure:"name"`
-	Cmd      string `mapstructure:"cmd"`
-	CmdAlt   string `mapstructure:"cmd_alt"`
-	Terminal bool   `mapstructure:"terminal"`
-}
-
 type GeneralModule struct {
 	Placeholder  string `mapstructure:"placeholder"`
 	SpecialLabel string `mapstructure:"special_label"`
@@ -54,61 +42,10 @@ type GeneralModule struct {
 	IsSetup      bool   `mapstructure:"-"`
 }
 
-type Finder struct {
-	GeneralModule `mapstructure:",squash"`
-}
-
-type Commands struct {
-	GeneralModule `mapstructure:",squash"`
-}
-
-type Switcher struct {
-	GeneralModule `mapstructure:",squash"`
-}
-
-type Emojis struct {
-	GeneralModule `mapstructure:",squash"`
-}
-
-type SSH struct {
-	GeneralModule `mapstructure:",squash"`
-	HostFile      string `mapstructure:"host_file"`
-	ConfigFile    string `mapstructure:"config_file"`
-}
-
-type Websearch struct {
-	GeneralModule `mapstructure:",squash"`
-	Engines       []string `mapstructure:"engines"`
-}
-
-type Hyprland struct {
-	GeneralModule       `mapstructure:",squash"`
-	ContextAwareHistory bool `mapstructure:"context_aware_history"`
-}
-
-type Applications struct {
-	GeneralModule `mapstructure:",squash"`
-	Cache         bool `mapstructure:"cache"`
-	Actions       bool `mapstructure:"actions"`
-}
-
 type ActivationMode struct {
 	UseAlt   bool `mapstructure:"use_alt"`
 	Disabled bool `mapstructure:"disabled"`
 	UseFKeys bool `mapstructure:"use_f_keys"`
-}
-
-type Clipboard struct {
-	GeneralModule `mapstructure:",squash"`
-	ImageHeight   int `mapstructure:"image_height"`
-	MaxEntries    int `mapstructure:"max_entries"`
-}
-
-type Runner struct {
-	GeneralModule `mapstructure:",squash"`
-	ShellConfig   string   `mapstructure:"shell_config"`
-	Excludes      []string `mapstructure:"excludes"`
-	Includes      []string `mapstructure:"includes"`
 }
 
 type Plugin struct {
