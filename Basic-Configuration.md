@@ -50,14 +50,15 @@ type ActivationMode struct {
 
 type Plugin struct {
 	GeneralModule  `mapstructure:",squash"`
-	Name           string `mapstructure:"name"`
-	SrcOnce        string `mapstructure:"src_once"`
-	SrcOnceRefresh bool   `mapstructure:"src_once_refresh"`
-	Src            string `mapstructure:"src"`
-	Cmd            string `mapstructure:"cmd"`
-	CmdAlt         string `mapstructure:"cmd_alt"`
-	Terminal       bool   `mapstructure:"terminal"`
-	KeepSort       bool   `mapstructure:"keep_sort"`
+	Name           string            `mapstructure:"name"`
+	SrcOnce        string            `mapstructure:"src_once"`
+	SrcOnceRefresh bool              `mapstructure:"src_once_refresh"`
+	Src            string            `mapstructure:"src"`
+	Cmd            string            `mapstructure:"cmd"`
+	CmdAlt         string            `mapstructure:"cmd_alt"`
+	Terminal       bool              `mapstructure:"terminal"`
+	KeepSort       bool              `mapstructure:"keep_sort"`
+	Matching       util.MatchingType `mapstructure:"matching"` // 0 = fuzzy, 1 = always top, 2 = always bottom
 }
 
 type Search struct {
