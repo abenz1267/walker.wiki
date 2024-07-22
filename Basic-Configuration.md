@@ -1,5 +1,7 @@
 Config can be written in toml, json or yaml. On first launch the default config will be written to `~/.config/walker/config.json`. You don't have to configure every value, only the ones you want to overwrite.
 
+If you want the default config to be generated in toml/yaml, do `WALKER_CONFIG_TYPE=toml walker`.
+
 All config options:
 
 ```go
