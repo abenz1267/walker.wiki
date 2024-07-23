@@ -1,3 +1,5 @@
+`~/.config/walker/style.css`
+
 All relevant css ids/classes:
 
 ```css
