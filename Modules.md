@@ -80,6 +80,7 @@ type Runner struct {
 	ShellConfig   string   `mapstructure:"shell_config"` // location of your shell config
 	Excludes      []string `mapstructure:"excludes"` // exlude from entries
 	Includes      []string `mapstructure:"includes"` // exclusive list of entries
+	GenericEntry  bool     `mapstructure:"generic_entry"` // display generic entry to run anything
 }
 ```
 
