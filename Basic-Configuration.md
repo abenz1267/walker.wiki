@@ -37,11 +37,13 @@ type Builtins struct {
 }
 
 type GeneralModule struct {
-	Placeholder  string `mapstructure:"placeholder"`
-	SpecialLabel string `mapstructure:"special_label"`
-	Prefix       string `mapstructure:"prefix"`
-	SwitcherOnly bool   `mapstructure:"switcher_only"`
 	IsSetup      bool   `mapstructure:"-"`
+	History      bool   `mapstructure:"history"`
+	Placeholder  string `mapstructure:"placeholder"`
+	Prefix       string `mapstructure:"prefix"`
+	SpecialLabel string `mapstructure:"special_label"`
+	SwitcherOnly bool   `mapstructure:"switcher_only"`
+	Typeahead    bool   `mapstructure:"typeahead"`
 }
 
 type ActivationMode struct {
