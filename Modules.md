@@ -7,6 +7,7 @@ type Applications struct {
 	GeneralModule `mapstructure:",squash"`
 	Cache         bool `mapstructure:"cache"` // cache desktop entries or not
 	Actions       bool `mapstructure:"actions"` // include desktop actions or not
+	PrioritizeNew bool `mapstructure:"prioritize_new"` // if set, will put newly installed apps (<5min ago) on top
 }
 ```
 
