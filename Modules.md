@@ -116,3 +116,14 @@ type Websearch struct {
 ```
 
 Supported search engines: google, duckduckgo, ecosia and yandex.
+
+## Dmenu
+
+```go
+type Dmenu struct {
+	GeneralModule `mapstructure:",squash"`
+	Separator     string `mapstructure:"separator"` // column separator
+	LabelColumn   int    `mapstructure:"label_column"` // column to use as label
+}
+```
+
