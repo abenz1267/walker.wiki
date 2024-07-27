@@ -3,13 +3,16 @@ You can extend Walker by adding a plugin to `plugins` in your config.
 ```go
 type Plugin struct {
 	GeneralModule  `mapstructure:",squash"`
-	Name           string `mapstructure:"name"`
-	SrcOnce        string `mapstructure:"src_once"`
-	SrcOnceRefresh bool   `mapstructure:"src_once_refresh"`
-	Src            string `mapstructure:"src"`
-	Cmd            string `mapstructure:"cmd"`
-	CmdAlt         string `mapstructure:"cmd_alt"`
-	Terminal       bool   `mapstructure:"terminal"`
+	Cmd            string            `mapstructure:"cmd"`
+	CmdAlt         string            `mapstructure:"cmd_alt"`
+	KeepSort       bool              `mapstructure:"keep_sort"`
+	Matching       util.MatchingType `mapstructure:"matching"`
+	Name           string            `mapstructure:"name"`
+	Src            string            `mapstructure:"src"`
+	SrcOnce        string            `mapstructure:"src_once"`
+	SrcOnceRefresh bool              `mapstructure:"src_once_refresh"`
+	Entries        []util.Entry      `mapstructure:"entries"`
+	Terminal       bool              `mapstructure:"terminal"`
 }
 
 type GeneralModule struct {
@@ -18,6 +21,31 @@ type GeneralModule struct {
 	Prefix       string `mapstructure:"prefix"`
 	SwitcherOnly bool   `mapstructure:"switcher_only"`
 	IsSetup      bool   `mapstructure:"-"`
+}
+
+type Entry struct {
+	Categories       []string     `mapstructure:"categories,omitempty"`
+	Class            string       `mapstructure:"class,omitempty"`
+	DragDrop         bool         `mapstructure:"drag_drop,omitempty"`
+	DragDropData     string       `mapstructure:"drag_drop_data,omitempty"`
+	Exec             string       `mapstructure:"exec,omitempty"`
+	ExecAlt          string       `mapstructure:"exec_alt,omitempty"`
+	HideText         bool         `mapstructure:"hide_text,omitempty"`
+	Icon             string       `mapstructure:"icon,omitempty"`
+	IconIsImage      bool         `mapstructure:"icon_is_image,omitempty"`
+	Image            string       `mapstructure:"image,omitempty"`
+	InitialClass     string       `mapstructure:"initial_class,omitempty"`
+	Label            string       `mapstructure:"label,omitempty"`
+	MatchFields      int          `mapstructure:"match_fields,omitempty"`
+	Matching         MatchingType `mapstructure:"matching,omitempty"`
+	Path             string       `mapstructure:"path,omitempty"`
+	RecalculateScore bool         `mapstructure:"recalculate_score,omitempty"`
+	ScoreFinal       float64      `mapstructure:"score_final,omitempty"`
+	ScoreFuzzy       float64      `mapstructure:"score_fuzzy,omitempty"`
+	Searchable       string       `mapstructure:"searchable,omitempty"`
+	SpecialLabel     string       `mapstructure:"special_label,omitempty"`
+	Sub              string       `mapstructure:"sub,omitempty"`
+	Terminal         bool         `mapstructure:"terminal,omitempty"`
 }
 ```
 
@@ -98,3 +126,30 @@ This will call `src_once` and cache the result. This input will be used to gener
 `src` and `src_once` can contain `%TERM%`, which will be expanded to the search-term.
 
 If not specified, stdin/out will be used.
+
+## Example: Power Menu
+```json
+    {
+      "name": "power",
+      "placeholder": "Power",
+      "switcher_only": true,
+      "keep_sort": true,
+      "entries": [
+        {
+          "label": "Shutdown",
+          "icon": "system-shutdown",
+          "exec": "shutdown now"
+        },
+        {
+          "label": "Reboot",
+          "icon": "system-reboot",
+          "exec": "reboot"
+        },
+        {
+          "label": "Lock Screen",
+          "icon": "system-lock-screen",
+          "exec": "playerctl --all-players pause & hyprlock"
+        }
+      ]
+    }
+```
