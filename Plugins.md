@@ -153,3 +153,29 @@ If not specified, stdin/out will be used.
       ]
     }
 ```
+
+## Example: Neovim Sessions
+
+```json
+    {
+      "name": "nvim",
+      "placeholder": "Nvim Sessions",
+      "prefix": "~",
+      "terminal": true,
+      "src_once": "ls -1a ~/.local/share/nvim/sessions",
+      "src_once_refresh": true,
+      "cmd": "nvim -S ~/.local/share/nvim/sessions/%RESULT%"
+    }
+```
+
+## Example: Calculator
+
+```json
+    {
+      "name": "calc",
+      "prefix": "=",
+      "src": "NO_COLOR=\"true\" rink",
+      "cmd": "wl-copy",
+      "matching": 1
+    }
+```
