@@ -122,6 +122,7 @@ type List struct {
 	MaxEntries          int    `mapstructure:"max_entries"`
 	ScrollbarPolicy     string `mapstructure:"scrollbar_policy"`
 	ShowInitialEntries  bool   `mapstructure:"show_initial_entries"`
+	SingleClick         bool   `mapstructure:"single_click"`
 	Width               int    `mapstructure:"width"`
 }
 ```
