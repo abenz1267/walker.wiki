@@ -37,14 +37,19 @@ type Builtins struct {
 }
 
 type GeneralModule struct {
-	IsSetup      bool   `mapstructure:"-"`
+	Delay        int    `mapstructure:"delay"`
+	EagerLoading bool   `mapstructure:"eager_loading"`
 	History      bool   `mapstructure:"history"`
+	KeepSort     bool   `mapstructure:"keep_sort"`
+	Name         string `mapstructure:"name"`
 	Placeholder  string `mapstructure:"placeholder"`
 	Prefix       string `mapstructure:"prefix"`
+	Refresh      bool   `mapstructure:"refresh"`
 	SpecialLabel string `mapstructure:"special_label"`
 	SwitcherOnly bool   `mapstructure:"switcher_only"`
 	Typeahead    bool   `mapstructure:"typeahead"`
 }
+
 
 type ActivationMode struct {
 	UseAlt   bool `mapstructure:"use_alt"`
@@ -54,14 +59,12 @@ type ActivationMode struct {
 
 type Plugin struct {
 	GeneralModule  `mapstructure:",squash"`
-	Name           string            `mapstructure:"name"`
 	SrcOnce        string            `mapstructure:"src_once"`
 	SrcOnceRefresh bool              `mapstructure:"src_once_refresh"`
 	Src            string            `mapstructure:"src"`
 	Cmd            string            `mapstructure:"cmd"`
 	CmdAlt         string            `mapstructure:"cmd_alt"`
 	Terminal       bool              `mapstructure:"terminal"`
-	KeepSort       bool              `mapstructure:"keep_sort"`
 	Matching       util.MatchingType `mapstructure:"matching"` // 0 = fuzzy, 1 = always top, 2 = always bottom
 }
 
