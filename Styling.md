@@ -21,8 +21,6 @@ All relevant css ids/classes:
 }
 #spinner {
 }
-#spinner.visible {
-}
 #list {
 }
 row:selected {
