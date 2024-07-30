@@ -8,6 +8,7 @@ type Applications struct {
 	Cache         bool `mapstructure:"cache"` // cache desktop entries or not
 	Actions       bool `mapstructure:"actions"` // include desktop actions or not
 	PrioritizeNew bool `mapstructure:"prioritize_new"` // if set, will put newly installed apps (<5min ago) on top
+	ContextAware  bool `mapstructure:"context_aware"`
 }
 ```
 
@@ -59,16 +60,9 @@ type Emojis struct {
 
 ```go
 type Finder struct {
-	GeneralModule `mapstructure:",squash"`
-}
-```
-
-## Hyprland
-
-```go
-type Hyprland struct {
-	GeneralModule       `mapstructure:",squash"`
-	ContextAwareHistory bool `mapstructure:"context_aware_history"` // if set, the history will be further prioritized based on the currently open window. Window open => less priority
+	GeneralModule   `mapstructure:",squash"`
+	IgnoreGitIgnore bool `mapstructure:"ignore_gitignore"`
+	Concurrency     int  `mapstructure:"concurrency"`
 }
 ```
 
