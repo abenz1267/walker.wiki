@@ -12,6 +12,14 @@ type Applications struct {
 }
 ```
 
+## Windows
+
+```go
+type Windows struct {
+	GeneralModule `mapstructure:",squash"`
+}
+```
+
 ## Clipboard
 
 ```go
