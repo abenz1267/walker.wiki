@@ -2,7 +2,7 @@ Walker has support for custom theming. Themes are separated into 2 files: a layo
 
 Default themes will be written to `~/.config/walker/themes/` so you can use those for reference.
 
-``go
+```go
 type UI struct {
 	Anchors         *Anchors `mapstructure:"anchors"`
 	Fullscreen      *bool    `mapstructure:"fullscreen"`
