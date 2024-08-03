@@ -6,20 +6,20 @@ All config options:
 
 ```go
 type Config struct {
-	Terminal       string            `mapstructure:"terminal"`
-	IgnoreMouse    bool              `mapstructure:"ignore_mouse"`
-	SpecialLabels  map[string]string `mapstructure:"special_labels"`
-	UI             UI                `mapstructure:"ui"`
-	List           List              `mapstructure:"list"`
-	Search         Search            `mapstructure:"search"`
-	ActivationMode ActivationMode    `mapstructure:"activation_mode"`
-	Disabled       []string          `mapstructure:"disabled"`
-	Plugins        []Plugin          `mapstructure:"plugins"`
-	Builtins       Builtins          `mapstructure:"builtins"`
+	ActivationMode ActivationMode `mapstructure:"activation_mode"`
+	Builtins       Builtins       `mapstructure:"builtins"`
+	Disabled       []string       `mapstructure:"disabled"`
+	IgnoreMouse    bool           `mapstructure:"ignore_mouse"`
+	List           List           `mapstructure:"list"`
+	Plugins        []Plugin       `mapstructure:"plugins"`
+	Search         Search         `mapstructure:"search"`
+	Theme          string         `mapstructure:"theme"`
+	Terminal       string         `mapstructure:"terminal"`
 
 	// internal
+	UI        *UI      `mapstructure:"-"`
+	Available []string `mapstructure:"-"`
 	IsService bool     `mapstructure:"-"`
-	Enabled   []string `mapstructure:"-"`
 }
 
 type Builtins struct {
@@ -27,105 +27,134 @@ type Builtins struct {
 	Clipboard      Clipboard      `mapstructure:"clipboard"`
 	Commands       Commands       `mapstructure:"commands"`
 	CustomCommands CustomCommands `mapstructure:"custom_commands"`
+	Dmenu          Dmenu          `mapstructure:"dmenu"`
 	Emojis         Emojis         `mapstructure:"emojis"`
 	Finder         Finder         `mapstructure:"finder"`
-	Hyprland       Hyprland       `mapstructure:"hyprland"`
 	Runner         Runner         `mapstructure:"runner"`
 	SSH            SSH            `mapstructure:"ssh"`
 	Switcher       Switcher       `mapstructure:"switcher"`
 	Websearch      Websearch      `mapstructure:"websearch"`
+	Windows        Windows        `mapstructure:"windows"`
+}
+
+type CustomCommands struct {
+	GeneralModule `mapstructure:",squash"`
+	Commands      []CustomCommand `mapstructure:"commands"`
+}
+
+type CustomCommand struct {
+	Cmd      string `mapstructure:"cmd"`
+	CmdAlt   string `mapstructure:"cmd_alt"`
+	Name     string `mapstructure:"name"`
+	Terminal bool   `mapstructure:"terminal"`
 }
 
 type GeneralModule struct {
-	Delay        int    `mapstructure:"delay"`
-	EagerLoading bool   `mapstructure:"eager_loading"`
-	History      bool   `mapstructure:"history"`
-	KeepSort     bool   `mapstructure:"keep_sort"`
-	Name         string `mapstructure:"name"`
-	Placeholder  string `mapstructure:"placeholder"`
-	Prefix       string `mapstructure:"prefix"`
-	Refresh      bool   `mapstructure:"refresh"`
-	SpecialLabel string `mapstructure:"special_label"`
-	SwitcherOnly bool   `mapstructure:"switcher_only"`
-	Typeahead    bool   `mapstructure:"typeahead"`
+	Delay             int    `mapstructure:"delay"`
+	EagerLoading      bool   `mapstructure:"eager_loading"`
+	History           bool   `mapstructure:"history"`
+	KeepSort          bool   `mapstructure:"keep_sort"`
+	Name              string `mapstructure:"name"`
+	Placeholder       string `mapstructure:"placeholder"`
+	Prefix            string `mapstructure:"prefix"`
+	Refresh           bool   `mapstructure:"refresh"`
+	SwitcherOnly      bool   `mapstructure:"switcher_only"`
+	Typeahead         bool   `mapstructure:"typeahead"`
+	ShowSubWhenSingle bool   `mapstructure:"show_sub_when_single"`
+
+	// internal
+	IsSetup bool `mapstructure:"-"`
 }
 
+type Finder struct {
+	GeneralModule   `mapstructure:",squash"`
+	IgnoreGitIgnore bool `mapstructure:"ignore_gitignore"`
+	Concurrency     int  `mapstructure:"concurrency"`
+}
+
+type Commands struct {
+	GeneralModule `mapstructure:",squash"`
+}
+
+type Switcher struct {
+	GeneralModule `mapstructure:",squash"`
+}
+
+type Emojis struct {
+	GeneralModule `mapstructure:",squash"`
+}
+
+type SSH struct {
+	GeneralModule `mapstructure:",squash"`
+	ConfigFile    string `mapstructure:"config_file"`
+	HostFile      string `mapstructure:"host_file"`
+}
+
+type Websearch struct {
+	GeneralModule `mapstructure:",squash"`
+	Engines       []string `mapstructure:"engines"`
+}
+
+type Applications struct {
+	GeneralModule `mapstructure:",squash"`
+	Actions       bool `mapstructure:"actions"`
+	Cache         bool `mapstructure:"cache"`
+	PrioritizeNew bool `mapstructure:"prioritize_new"`
+	ContextAware  bool `mapstructure:"context_aware"`
+}
+
+type Windows struct {
+	GeneralModule `mapstructure:",squash"`
+}
 
 type ActivationMode struct {
-	UseAlt   bool `mapstructure:"use_alt"`
 	Disabled bool `mapstructure:"disabled"`
+	UseAlt   bool `mapstructure:"use_alt"`
 	UseFKeys bool `mapstructure:"use_f_keys"`
+}
+
+type Clipboard struct {
+	GeneralModule `mapstructure:",squash"`
+	ImageHeight   int `mapstructure:"image_height"`
+	MaxEntries    int `mapstructure:"max_entries"`
+}
+
+type Dmenu struct {
+	GeneralModule `mapstructure:",squash"`
+	Separator     string `mapstructure:"separator"`
+	LabelColumn   int    `mapstructure:"label_column"`
+}
+
+type Runner struct {
+	GeneralModule `mapstructure:",squash"`
+	Excludes      []string `mapstructure:"excludes"`
+	Includes      []string `mapstructure:"includes"`
+	ShellConfig   string   `mapstructure:"shell_config"`
+	GenericEntry  bool     `mapstructure:"generic_entry"`
 }
 
 type Plugin struct {
 	GeneralModule  `mapstructure:",squash"`
-	SrcOnce        string            `mapstructure:"src_once"`
-	SrcOnceRefresh bool              `mapstructure:"src_once_refresh"`
-	Src            string            `mapstructure:"src"`
 	Cmd            string            `mapstructure:"cmd"`
 	CmdAlt         string            `mapstructure:"cmd_alt"`
+	Matching       util.MatchingType `mapstructure:"matching"`
+	Src            string            `mapstructure:"src"`
+	SrcOnce        string            `mapstructure:"src_once"`
+	SrcOnceRefresh bool              `mapstructure:"src_once_refresh"`
+	Entries        []util.Entry      `mapstructure:"entries"`
 	Terminal       bool              `mapstructure:"terminal"`
-	Matching       util.MatchingType `mapstructure:"matching"` // 0 = fuzzy, 1 = always top, 2 = always bottom
 }
 
 type Search struct {
 	Delay              int    `mapstructure:"delay"`
-	Typeahead          bool   `mapstructure:"typeahead"`
 	ForceKeyboardFocus bool   `mapstructure:"force_keyboard_focus"`
-	Icons              bool   `mapstructure:"icons"`
-	Spinner            bool   `mapstructure:"spinner"`
-	History            bool   `mapstructure:"history"`
-	MarginSpinner      int    `mapstructure:"margin_spinner"`
 	Placeholder        string `mapstructure:"placeholder"`
 }
 
-type Icons struct {
-	Hide             bool   `mapstructure:"hide"`
-	ImageSize        int    `mapstructure:"image_size"`
-	Size             int    `mapstructure:"size"`
-	SizeSingleModule int    `mapstructure:"size_single_module"`
-	Theme            string `mapstructure:"theme"`
-}
-
-type UI struct {
-	Icons           Icons   `mapstructure:"icons"`
-	Orientation     string  `mapstructure:"orientation"`
-	Fullscreen      bool    `mapstructure:"fullscreen"`
-	IgnoreExclusive bool    `mapstructure:"ignore_exclusive"`
-	Horizontal      string  `mapstructure:"horizontal"`
-	Vertical        string  `mapstructure:"vertical"`
-	Width           int     `mapstructure:"width"`
-	Height          int     `mapstructure:"height"`
-	Margins         Margins `mapstructure:"margins"`
-	Anchors         Anchors `mapstructure:"anchors"`
-}
-
-type Anchors struct {
-	Top    bool `mapstructure:"top"`
-	Left   bool `mapstructure:"left"`
-	Right  bool `mapstructure:"right"`
-	Bottom bool `mapstructure:"bottom"`
-}
-
-type Margins struct {
-	Top    int `mapstructure:"top"`
-	Bottom int `mapstructure:"bottom"`
-	End    int `mapstructure:"end"`
-	Start  int `mapstructure:"start"`
-}
-
 type List struct {
-	AlwaysShow          bool   `mapstructure:"always_show"`
-	Cycle               bool   `mapstructure:"cycle"`
-	FixedHeight         bool   `mapstructure:"fixed_height"`
-	Height              int    `mapstructure:"height"`
-	HideSub             bool   `mapstructure:"hide_sub"`
-	ShowSubSingleModule bool   `mapstructure:"show_sub_single_module"`
-	MarginTop           int    `mapstructure:"margin_top"`
-	MaxEntries          int    `mapstructure:"max_entries"`
-	ScrollbarPolicy     string `mapstructure:"scrollbar_policy"`
-	ShowInitialEntries  bool   `mapstructure:"show_initial_entries"`
-	SingleClick         bool   `mapstructure:"single_click"`
-	Width               int    `mapstructure:"width"`
+	Cycle              bool `mapstructure:"cycle"`
+	MaxEntries         int  `mapstructure:"max_entries"`
+	ShowInitialEntries bool `mapstructure:"show_initial_entries"`
+	SingleClick        bool `mapstructure:"single_click"`
 }
 ```
