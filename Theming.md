@@ -142,6 +142,7 @@ type SpinnerWidget struct {
 type ListWrapper struct {
 	Widget      `mapstructure:",squash"`
 	Item        *ListItemWidget `mapstructure:"item"`
+	Grid        bool           `mapstructure:"grid"`
 	Orientation *string         `mapstructure:"orientation"`
 	MinHeight   *int            `mapstructure:"min_height"`
 	MinWidth    *int            `mapstructure:"min_width"`
