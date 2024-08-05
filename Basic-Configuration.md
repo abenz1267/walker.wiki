@@ -59,6 +59,8 @@ type GeneralModule struct {
 	Prefix            string `mapstructure:"prefix"`
 	Refresh           bool   `mapstructure:"refresh"`
 	SwitcherOnly      bool   `mapstructure:"switcher_only"`
+	Theme             string   `mapstructure:"theme"`
+	ThemeBase         []string `mapstructure:"theme_base"`
 	Typeahead         bool   `mapstructure:"typeahead"`
 	ShowSubWhenSingle bool   `mapstructure:"show_sub_when_single"`
 
