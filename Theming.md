@@ -28,10 +28,12 @@ func (u *UI) InitUnitMaps() {
 	u.AlignMap["baseline_fill"] = gtk.AlignBaselineFill
 	u.AlignMap["baseline_center"] = gtk.AlignBaselineCenter
 
-	u.IconSizeMap = make(map[string]gtk.IconSize)
-	u.IconSizeMap["inherit"] = gtk.IconSizeInherit
-	u.IconSizeMap["normal"] = gtk.IconSizeNormal
-	u.IconSizeMap["large"] = gtk.IconSizeLarge
+	u.IconSizeIntMap = make(map[string]int)
+	u.IconSizeIntMap["inherit"] = -1
+	u.IconSizeIntMap["normal"] = 16
+	u.IconSizeIntMap["large"] = 32
+	u.IconSizeIntMap["larger"] = 64
+	u.IconSizeIntMap["largest"] = 128
 
 	u.IconSizeIntMap = make(map[string]int)
 	u.IconSizeIntMap["inherit"] = -1
