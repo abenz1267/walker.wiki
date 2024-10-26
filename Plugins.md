@@ -132,6 +132,8 @@ If not specified, stdin/out will be used.
       "name": "power",
       "placeholder": "Power",
       "switcher_only": true,
+      "recalculate_score": true,
+      "show_icon_when_single": true,
       "keep_sort": true,
       "entries": [
         {
