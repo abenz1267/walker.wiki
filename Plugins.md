@@ -134,7 +134,6 @@ If not specified, stdin/out will be used.
       "switcher_only": true,
       "recalculate_score": true,
       "show_icon_when_single": true,
-      "keep_sort": true,
       "entries": [
         {
           "label": "Shutdown",
