@@ -6,25 +6,24 @@ All config options:
 
 ```go
 type Config struct {
-	ActivationMode ActivationMode `mapstructure:"activation_mode"`
-	Builtins       Builtins       `mapstructure:"builtins"`
-	Disabled       []string       `mapstructure:"disabled"`
-	IgnoreMouse    bool           `mapstructure:"ignore_mouse"`
-	List           List           `mapstructure:"list"`
-	Plugins        []Plugin       `mapstructure:"plugins"`
-	Search         Search         `mapstructure:"search"`
-	Theme          string         `mapstructure:"theme"`
-	ThemeBase      []string       `mapstructure:"theme_base"`
-	Terminal       string         `mapstructure:"terminal"`
-
-	// internal
-	UI        *UI      `mapstructure:"-"`
-	Available []string `mapstructure:"-"`
-	IsService bool     `mapstructure:"-"`
+	ActivationMode      ActivationMode `mapstructure:"activation_mode"`
+	Builtins            Builtins       `mapstructure:"builtins"`
+	DisableClickToClose bool           `mapstructure:"disable_click_to_close"`
+	Disabled            []string       `mapstructure:"disabled"`
+	ForceKeyboardFocus  bool           `mapstructure:"force_keyboard_focus"`
+	AsWindow            bool           `mapstructure:"as_window"`
+	IgnoreMouse         bool           `mapstructure:"ignore_mouse"`
+	List                List           `mapstructure:"list"`
+	Plugins             []Plugin       `mapstructure:"plugins"`
+	Search              Search         `mapstructure:"search"`
+	Theme               string         `mapstructure:"theme"`
+	ThemeBase           []string       `mapstructure:"theme_base"`
+	Terminal            string         `mapstructure:"terminal"`
 }
 
 type Builtins struct {
 	Applications   Applications   `mapstructure:"applications"`
+	Calc           Calc           `mapstructure:"calc"`
 	Clipboard      Clipboard      `mapstructure:"clipboard"`
 	Commands       Commands       `mapstructure:"commands"`
 	CustomCommands CustomCommands `mapstructure:"custom_commands"`
@@ -36,6 +35,10 @@ type Builtins struct {
 	Switcher       Switcher       `mapstructure:"switcher"`
 	Websearch      Websearch      `mapstructure:"websearch"`
 	Windows        Windows        `mapstructure:"windows"`
+}
+
+type Calc struct {
+	GeneralModule `mapstructure:",squash"`
 }
 
 type CustomCommands struct {
@@ -68,10 +71,6 @@ type GeneralModule struct {
 	Typeahead          bool     `mapstructure:"typeahead"`
 	ShowSubWhenSingle  bool     `mapstructure:"show_sub_when_single"`
 	Weight             int      `mapstructure:"weight"`
-
-	// internal
-	HasInitialSetup bool `mapstructure:"-"`
-	IsSetup         bool `mapstructure:"-"`
 }
 
 type Finder struct {
@@ -109,6 +108,7 @@ type Applications struct {
 	Cache         bool `mapstructure:"cache"`
 	PrioritizeNew bool `mapstructure:"prioritize_new"`
 	ContextAware  bool `mapstructure:"context_aware"`
+	ShowGeneric   bool `mapstructure:"show_generic"`
 }
 
 type Windows struct {
@@ -116,16 +116,17 @@ type Windows struct {
 }
 
 type ActivationMode struct {
-	Disabled bool `mapstructure:"disabled"`
-	UseAlt   bool `mapstructure:"use_alt"`
-	UseFKeys bool `mapstructure:"use_f_keys"`
-	Overlay  bool `mapstructure:"overlay"`
+	Disabled bool   `mapstructure:"disabled"`
+	Labels   string `mapstructure:"labels"`
+	UseAlt   bool   `mapstructure:"use_alt"`
+	UseFKeys bool   `mapstructure:"use_f_keys"`
 }
 
 type Clipboard struct {
 	GeneralModule `mapstructure:",squash"`
-	ImageHeight   int `mapstructure:"image_height"`
-	MaxEntries    int `mapstructure:"max_entries"`
+	ImageHeight   int    `mapstructure:"image_height"`
+	MaxEntries    int    `mapstructure:"max_entries"`
+	Exec          string `mapstructure:"exec"`
 }
 
 type Dmenu struct {
@@ -143,27 +144,27 @@ type Runner struct {
 }
 
 type Plugin struct {
-	GeneralModule  `mapstructure:",squash"`
-	Cmd            string            `mapstructure:"cmd"`
-	CmdAlt         string            `mapstructure:"cmd_alt"`
-	Matching       util.MatchingType `mapstructure:"matching"`
-	Src            string            `mapstructure:"src"`
-	SrcOnce        string            `mapstructure:"src_once"`
-	SrcOnceRefresh bool              `mapstructure:"src_once_refresh"`
-	Entries        []util.Entry      `mapstructure:"entries"`
-	Terminal       bool              `mapstructure:"terminal"`
+	GeneralModule    `mapstructure:",squash"`
+	Cmd              string            `mapstructure:"cmd"`
+	CmdAlt           string            `mapstructure:"cmd_alt"`
+	Entries          []util.Entry      `mapstructure:"entries"`
+	Matching         util.MatchingType `mapstructure:"matching"`
+	RecalculateScore bool              `mapstructure:"recalculate_score,omitempty" json:"recalculate_score,omitempty"`
+	Src              string            `mapstructure:"src"`
+	SrcOnce          string            `mapstructure:"src_once"`
+	Terminal         bool              `mapstructure:"terminal"`
 }
 
 type Search struct {
-	Delay              int    `mapstructure:"delay"`
-	ForceKeyboardFocus bool   `mapstructure:"force_keyboard_focus"`
-	Placeholder        string `mapstructure:"placeholder"`
+	Delay       int    `mapstructure:"delay"`
+	Placeholder string `mapstructure:"placeholder"`
 }
 
 type List struct {
-	Cycle              bool `mapstructure:"cycle"`
-	MaxEntries         int  `mapstructure:"max_entries"`
-	ShowInitialEntries bool `mapstructure:"show_initial_entries"`
-	SingleClick        bool `mapstructure:"single_click"`
+	Cycle               bool `mapstructure:"cycle"`
+	MaxEntries          int  `mapstructure:"max_entries"`
+	ShowInitialEntries  bool `mapstructure:"show_initial_entries"`
+	SingleClick         bool `mapstructure:"single_click"`
+	VisibilityThreshold int  `mapstructure:"visibility_threshold"`
 }
 ```
