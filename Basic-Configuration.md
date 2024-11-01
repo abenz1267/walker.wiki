@@ -7,6 +7,7 @@ All config options:
 ```go
 type Config struct {
 	ActivationMode      ActivationMode `mapstructure:"activation_mode"`
+	Bar                 Bar            `mapstructure:"bar"`
 	Builtins            Builtins       `mapstructure:"builtins"`
 	DisableClickToClose bool           `mapstructure:"disable_click_to_close"`
 	Disabled            []string       `mapstructure:"disabled"`
@@ -19,6 +20,17 @@ type Config struct {
 	Theme               string         `mapstructure:"theme"`
 	ThemeBase           []string       `mapstructure:"theme_base"`
 	Terminal            string         `mapstructure:"terminal"`
+}
+
+type Bar struct {
+	Entries []BarEntry `mapstructure:"entries"`
+}
+
+type BarEntry struct {
+	Exec   string `mapstructure:"exec"`
+	Icon   string `mapstructure:"icon"`
+	Label  string `mapstructure:"label"`
+	Module string `mapstructure:"module"`
 }
 
 type Builtins struct {
