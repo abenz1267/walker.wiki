@@ -118,6 +118,19 @@ type Box struct {
 	Search    *SearchWrapper `mapstructure:"search"`
 }
 
+
+type BarWrapper struct {
+	BoxWidget `mapstructure:",squash"`
+	Position  string          `mapstructure:"position"` // "start", "between" or "end"
+	Entry     BarEntryWrapper `mapstructure:"entry"`
+}
+
+type BarEntryWrapper struct {
+	BoxWidget `mapstructure:",squash"`
+	Icon      ImageWidget `mapstructure:"icon"`
+	Label     LabelWidget `mapstructure:"label"`
+}
+
 type Scroll struct {
 	Widget           `mapstructure:",squash"`
 	List             *ListWrapper `mapstructure:"list"`
