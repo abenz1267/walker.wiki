@@ -127,7 +127,7 @@ You can also create plugins without calling any external:
       "prefix": "~",
       "terminal": true,
       "src_once": "ls -1a ~/.local/share/nvim/sessions",
-      "src_once_refresh": true,
+      "refresh": true,
       "cmd": "nvim -S ~/.local/share/nvim/sessions/%RESULT%"
     }
 ```
@@ -176,7 +176,7 @@ If not specified, stdin/out will be used.
       "prefix": "~",
       "terminal": true,
       "src_once": "ls -1a ~/.local/share/nvim/sessions",
-      "src_once_refresh": true,
+      "refresh": true,
       "cmd": "nvim -S ~/.local/share/nvim/sessions/%RESULT%"
     }
 ```
