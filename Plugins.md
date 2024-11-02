@@ -2,17 +2,18 @@ You can extend Walker by adding a plugin to `plugins` in your config.
 
 ```go
 type Plugin struct {
-	GeneralModule  `mapstructure:",squash"`
-	Cmd            string            `mapstructure:"cmd"`
-	CmdAlt         string            `mapstructure:"cmd_alt"`
-	KeepSort       bool              `mapstructure:"keep_sort"`
-	Matching       util.MatchingType `mapstructure:"matching"`
-	Name           string            `mapstructure:"name"`
-	Src            string            `mapstructure:"src"`
-	SrcOnce        string            `mapstructure:"src_once"`
-	SrcOnceRefresh bool              `mapstructure:"src_once_refresh"`
-	Entries        []util.Entry      `mapstructure:"entries"`
-	Terminal       bool              `mapstructure:"terminal"`
+	GeneralModule    `mapstructure:",squash"`
+	Cmd              string            `mapstructure:"cmd"`
+	CmdAlt           string            `mapstructure:"cmd_alt"`
+	Entries          []util.Entry      `mapstructure:"entries"`
+	LabelColumn      int               `mapstructure:"label_column"`
+	Matching         util.MatchingType `mapstructure:"matching"`
+	RecalculateScore bool              `mapstructure:"recalculate_score,omitempty" json:"recalculate_score,omitempty"`
+	ResultColumn     int               `mapstructure:"result_column"`
+	Separator        string            `mapstructure:"separator"`
+	Src              string            `mapstructure:"src"`
+	SrcOnce          string            `mapstructure:"src_once"`
+	Terminal         bool              `mapstructure:"terminal"`
 }
 
 type GeneralModule struct {
