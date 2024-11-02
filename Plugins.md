@@ -17,11 +17,23 @@ type Plugin struct {
 }
 
 type GeneralModule struct {
-	Placeholder  string `mapstructure:"placeholder"`
-	SpecialLabel string `mapstructure:"special_label"`
-	Prefix       string `mapstructure:"prefix"`
-	SwitcherOnly bool   `mapstructure:"switcher_only"`
-	IsSetup      bool   `mapstructure:"-"`
+	Delay              int      `mapstructure:"delay"`
+	EagerLoading       bool     `mapstructure:"eager_loading"`
+	History            bool     `mapstructure:"history"`
+	ShowIconWhenSingle bool     `mapstructure:"show_icon_when_single"`
+	Icon               string   `mapstructure:"icon"`
+	KeepSort           bool     `mapstructure:"keep_sort"`
+	Name               string   `mapstructure:"name"`
+	MinChars           int      `mapstructure:"min_chars"`
+	Placeholder        string   `mapstructure:"placeholder"`
+	Prefix             string   `mapstructure:"prefix"`
+	Refresh            bool     `mapstructure:"refresh"`
+	SwitcherOnly       bool     `mapstructure:"switcher_only"`
+	Theme              string   `mapstructure:"theme"`
+	ThemeBase          []string `mapstructure:"theme_base"`
+	Typeahead          bool     `mapstructure:"typeahead"`
+	ShowSubWhenSingle  bool     `mapstructure:"show_sub_when_single"`
+	Weight             int      `mapstructure:"weight"`
 }
 
 type Entry struct {
