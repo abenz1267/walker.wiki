@@ -15,6 +15,7 @@ type Config struct {
 	AsWindow            bool           `mapstructure:"as_window"`
 	IgnoreMouse         bool           `mapstructure:"ignore_mouse"`
 	List                List           `mapstructure:"list"`
+	Monitor             string         `mapstructure:"monitor"`
 	Plugins             []Plugin       `mapstructure:"plugins"`
 	Search              Search         `mapstructure:"search"`
 	Theme               string         `mapstructure:"theme"`
