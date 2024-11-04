@@ -61,6 +61,7 @@ type CustomCommand struct {
 ```go
 type Emojis struct {
 	GeneralModule `mapstructure:",squash"`
+	ShowUnqualified bool `mapstructure:"show_unqualified"`
 }
 ```
 
