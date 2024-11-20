@@ -12,6 +12,26 @@ type Applications struct {
 }
 ```
 
+## AI
+
+```go
+type AI struct {
+	GeneralModule `mapstructure:",squash"`
+	Anthropic     Anthropic `mapstructure:"anthropic"`
+}
+
+type Anthropic struct {
+	Model     string   `mapstructure:"model"`
+	MaxTokens int      `mapstructure:"max_tokens"`
+	Prompts   []Prompt `mapstructure:"prompts"`
+}
+
+type Prompt struct {
+	Label  string `mapstructure:"label"`
+	Prompt string `mapstructure:"prompt"`
+}
+```
+
 ## Windows
 
 ```go
