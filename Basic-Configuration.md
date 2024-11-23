@@ -58,12 +58,6 @@ type ActivationMode struct {
 	UseFKeys bool   `mapstructure:"use_f_keys"`
 }
 
-type Dmenu struct {
-	GeneralModule `mapstructure:",squash"`
-	Separator     string `mapstructure:"separator"`
-	LabelColumn   int    `mapstructure:"label_column"`
-}
-
 type Search struct {
 	Delay       int    `mapstructure:"delay"`
 	Placeholder string `mapstructure:"placeholder"`
