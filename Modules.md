@@ -32,7 +32,7 @@ type Prompt struct {
 }
 ```
 
-In order to use the AI module, you need a valid Anthropic API key set as an ennvar `ANTHROPIC_API_KEY`.
+In order to use the AI module, you need a valid Anthropic API key set as an envar `ANTHROPIC_API_KEY`.
 
 You can set various prompts in your config, f.e.:
 
