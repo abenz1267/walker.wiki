@@ -134,8 +134,16 @@ type Switcher struct {
 ```go
 type Websearch struct {
 	GeneralModule `mapstructure:",squash"`
-	Engines       []string `mapstructure:"engines"`
+	Entries       []WebsearchEntry `mapstructure:"entries"`
 }
+
+type WebsearchEntry struct {
+	Name         string `mapstructure:"name"`
+	Url          string `mapstructure:"url"`
+	Prefix       string `mapstructure:"prefix"`
+	SwitcherOnly bool   `mapstructure:"switcher_only"`
+}
+
 ```
 
 Supported search engines: google, duckduckgo, ecosia and yandex.
