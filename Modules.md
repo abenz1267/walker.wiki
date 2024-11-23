@@ -32,6 +32,31 @@ type Prompt struct {
 }
 ```
 
+In order to use the AI module, you need a valid Anthropic API key set as an ennvar `ANTHROPIC_API_KEY`.
+
+You can set various prompts in your config, f.e.:
+
+```json
+    "ai": {
+      "switcher_only": false,
+      "anthropic": {
+        "prompts": [
+          {
+            "label": "Go Dev",
+            "prompt": "You are a seasoned Go developer. Keep your answers short and precise."
+          },
+          {
+            "label": "Assistant",
+            "prompt": "You are a helpful general assistant. Keep your answers short and precise."
+          }
+        ]
+      }
+    },
+```
+
+Upon selecting a prompt, you can simply start chatting. See keybinds on the readme.
+
+
 ## Windows
 
 ```go
