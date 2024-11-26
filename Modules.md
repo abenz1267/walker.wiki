@@ -5,10 +5,17 @@ Description about specific modules will be found in their according sub-section
 ```go
 type Applications struct {
 	GeneralModule `mapstructure:",squash"`
-	Cache         bool `mapstructure:"cache"` // cache desktop entries or not
-	Actions       bool `mapstructure:"actions"` // include desktop actions or not
-	PrioritizeNew bool `mapstructure:"prioritize_new"` // if set, will put newly installed apps (<5min ago) on top
-	ContextAware  bool `mapstructure:"context_aware"`
+	Actions       ApplicationActions `mapstructure:"actions"`
+	Cache         bool               `mapstructure:"cache"`
+	ContextAware  bool               `mapstructure:"context_aware"`
+	PrioritizeNew bool               `mapstructure:"prioritize_new"`
+	ShowGeneric   bool               `mapstructure:"show_generic"`
+}
+
+type ApplicationActions struct {
+	Enabled          bool `mapstructure:"enabled"`
+	HideCategory     bool `mapstructure:"hide_category"`
+	HideWithoutQuery bool `mapstructure:"hide_without_query"`
 }
 ```
 
