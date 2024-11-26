@@ -37,6 +37,7 @@ type BarEntry struct {
 type Builtins struct {
 	Applications   Applications   `mapstructure:"applications"`
 	AI             AI             `mapstructure:"ai"`
+	Bookmarks      Bookmarks      `mapstructure:"bookmarks"`
 	Calc           Calc           `mapstructure:"calc"`
 	Clipboard      Clipboard      `mapstructure:"clipboard"`
 	Commands       Commands       `mapstructure:"commands"`
