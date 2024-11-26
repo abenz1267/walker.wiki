@@ -205,3 +205,12 @@ type Dmenu struct {
 }
 ```
 
+## Symbols
+
+```go
+type Symbols struct {
+	GeneralModule `mapstructure:",squash"`
+	AfterCopy     string `mapstructure:"after_copy"`
+}
+```
+
