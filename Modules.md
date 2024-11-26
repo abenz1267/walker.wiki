@@ -65,6 +65,21 @@ type Windows struct {
 }
 ```
 
+## Bookmarks
+
+```go
+type Bookmarks struct {
+	GeneralModule `mapstructure:",squash"`
+	Entries       []BookmarkEntry `mapstructure:"entries"`
+}
+
+type BookmarkEntry struct {
+	Label    string   `mapstructure:"label"`
+	Url      string   `mapstructure:"url"`
+	Keywords []string `mapstructure:"keywords"`
+}
+```
+
 ## Clipboard
 
 ```go
