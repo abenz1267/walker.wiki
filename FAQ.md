@@ -1,6 +1,6 @@
 ### How to use the different modules?
 
-Most modules are `switcher_only` by default, which means they have to explicitly be accessed. You can do so by either:
+Most modules are `switcher_only` by default, which means they have to be accessed explicitly. You can do so by either:
 
 - using the switcher module: default prefix is `/` => so f.e. `/` => choose module
 - launching `walker --modules <modules` => f.e. `walker -m clipboard`
