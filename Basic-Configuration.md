@@ -7,20 +7,28 @@ All config options:
 ```go
 type Config struct {
 	ActivationMode      ActivationMode `mapstructure:"activation_mode"`
+	AsWindow            bool           `mapstructure:"as_window"`
 	Bar                 Bar            `mapstructure:"bar"`
 	Builtins            Builtins       `mapstructure:"builtins"`
+	CloseWhenOpen       bool           `mapstructure:"close_when_open"`
 	DisableClickToClose bool           `mapstructure:"disable_click_to_close"`
+	Keys                Keys           `mapstructure:"keys"`
 	Disabled            []string       `mapstructure:"disabled"`
+	Events              Events         `mapstructure:"events"`
 	ForceKeyboardFocus  bool           `mapstructure:"force_keyboard_focus"`
-	AsWindow            bool           `mapstructure:"as_window"`
+	HotreloadTheme      bool           `mapstructure:"hotreload_theme"`
 	IgnoreMouse         bool           `mapstructure:"ignore_mouse"`
+	AppLaunchPrefix     string         `mapstructure:"app_launch_prefix"`
 	List                List           `mapstructure:"list"`
+	Locale              string         `mapstructure:"locale"`
 	Monitor             string         `mapstructure:"monitor"`
 	Plugins             []Plugin       `mapstructure:"plugins"`
 	Search              Search         `mapstructure:"search"`
+	Terminal            string         `mapstructure:"terminal"`
+	TerminalTitleFlag   string         `mapstructure:"terminal_title_flag"`
 	Theme               string         `mapstructure:"theme"`
 	ThemeBase           []string       `mapstructure:"theme_base"`
-	Terminal            string         `mapstructure:"terminal"`
+	Timeout             int            `mapstructure:"timeout"`
 }
 
 type Bar struct {
