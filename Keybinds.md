@@ -52,4 +52,4 @@ They default to:
   }
 ```
 
-Following special keys exists: `ctrl`,`lctrl`,`rctrl`,`alt`,`lalt`,`ralt`,`shift`,`lshift`,`rshift`,`backspace`,`esc`,`tab`,`down`,`up`,`stab`.
+Following special keys exists: `ctrl`,`lctrl`,`rctrl`,`alt`,`lalt`,`ralt`,`shift`,`lshift`,`rshift`,`backspace`,`esc`,`tab`,`down`,`up`.
