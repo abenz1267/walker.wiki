@@ -261,3 +261,29 @@ type Symbols struct {
 }
 ```
 
+## XDG-Desktop-Portal-Hyprland (xdph) Share Picker
+
+```go
+type XdphPicker struct {
+	GeneralModule `mapstructure:",squash"`
+}
+```
+
+To use this as your screen-share-picker, you have to:
+
+```
+# <cfg>/hypr/xdph.conf
+screencopy {
+    custom_picker_binary=/picker/script/location
+}
+```
+
+where
+
+```
+# pickerscript
+walker -n --modules xdphpicker
+```
+
+and ofc `chmod +x` the script.
+
