@@ -4,10 +4,10 @@ Default themes will be written to `~/.config/walker/themes/` so you can use thos
 
 ```go
 type UI struct {
-	Anchors         *Anchors `mapstructure:"anchors"`
-	Fullscreen      *bool    `mapstructure:"fullscreen"`
-	IgnoreExclusive *bool    `mapstructure:"ignore_exclusive"`
-	Window          *Window  `mapstructure:"window"`
+	Anchors         Anchors `mapstructure:"anchors"`
+	Fullscreen      bool    `mapstructure:"fullscreen"`
+	IgnoreExclusive bool    `mapstructure:"ignore_exclusive"`
+	Window          Window  `mapstructure:"window"`
 
 	// internal
 	AlignMap        map[string]gtk.Align         `mapstructure:"-"`
@@ -28,17 +28,17 @@ func (u *UI) InitUnitMaps() {
 	u.AlignMap["baseline_fill"] = gtk.AlignBaselineFill
 	u.AlignMap["baseline_center"] = gtk.AlignBaselineCenter
 
+	u.IconSizeMap = make(map[string]gtk.IconSize)
+	u.IconSizeMap["inherit"] = gtk.IconSizeInherit
+	u.IconSizeMap["normal"] = gtk.IconSizeNormal
+	u.IconSizeMap["large"] = gtk.IconSizeLarge
+
 	u.IconSizeIntMap = make(map[string]int)
 	u.IconSizeIntMap["inherit"] = -1
 	u.IconSizeIntMap["normal"] = 16
 	u.IconSizeIntMap["large"] = 32
 	u.IconSizeIntMap["larger"] = 64
 	u.IconSizeIntMap["largest"] = 128
-
-	u.IconSizeIntMap = make(map[string]int)
-	u.IconSizeIntMap["inherit"] = -1
-	u.IconSizeIntMap["normal"] = 16
-	u.IconSizeIntMap["large"] = 32
 
 	u.JustifyMap = make(map[string]gtk.Justification)
 	u.JustifyMap["left"] = gtk.JustifyLeft
@@ -58,82 +58,85 @@ func (u *UI) InitUnitMaps() {
 }
 
 type Widget struct {
-	CssClasses *[]string `mapstructure:"css_classes"`
-	HAlign     *string   `mapstructure:"h_align"`
-	HExpand    *bool     `mapstructure:"h_expand"`
-	Height     *int      `mapstructure:"height"`
-	Hide       *bool     `mapstructure:"hide"`
-	Margins    *Margins  `mapstructure:"margins"`
-	Name       *string   `mapstructure:"name"`
-	Opacity    *float64  `mapstructure:"opacity"`
-	VAlign     *string   `mapstructure:"v_align"`
-	VExpand    *bool     `mapstructure:"h_expand"`
-	Width      *int      `mapstructure:"width"`
+	CssClasses []string `mapstructure:"css_classes"`
+	HAlign     string   `mapstructure:"h_align"`
+	HExpand    bool     `mapstructure:"h_expand"`
+	Height     int      `mapstructure:"height"`
+	Hide       bool     `mapstructure:"hide"`
+	Margins    Margins  `mapstructure:"margins"`
+	Name       string   `mapstructure:"name"`
+	Opacity    float64  `mapstructure:"opacity"`
+	VAlign     string   `mapstructure:"v_align"`
+	VExpand    bool     `mapstructure:"h_expand"`
+	Width      int      `mapstructure:"width"`
 }
 
 type BoxWidget struct {
 	Widget      `mapstructure:",squash"`
-	Orientation *string `mapstructure:"orientation"`
-	Spacing     *int    `mapstructure:"spacing"`
+	Orientation string `mapstructure:"orientation"`
+	Spacing     int    `mapstructure:"spacing"`
 }
 
 type LabelWidget struct {
 	Widget  `mapstructure:",squash"`
-	Justify *string  `mapstructure:"justify"`
-	XAlign  *float32 `mapstructure:"x_align"`
-	YAlign  *float32 `mapstructure:"y_align"`
+	Justify string  `mapstructure:"justify"`
+	XAlign  float32 `mapstructure:"x_align"`
+	YAlign  float32 `mapstructure:"y_align"`
 	Wrap    bool    `mapstructure:"wrap"`
 }
 
 type ImageWidget struct {
 	Widget    `mapstructure:",squash"`
-	IconSize  *string `mapstructure:"icon_size"`
-	PixelSize *int    `mapstructure:"pixel_size"`
-	Theme     *string `mapstructure:"theme"`
+	Icon      string `mapstructure:"icon"`
+	IconSize  string `mapstructure:"icon_size"`
+	PixelSize int    `mapstructure:"pixel_size"`
+	Theme     string `mapstructure:"theme"`
 }
 
 type Anchors struct {
-	Bottom *bool `mapstructure:"bottom"`
-	Left   *bool `mapstructure:"left"`
-	Right  *bool `mapstructure:"right"`
-	Top    *bool `mapstructure:"top"`
+	Bottom bool `mapstructure:"bottom"`
+	Left   bool `mapstructure:"left"`
+	Right  bool `mapstructure:"right"`
+	Top    bool `mapstructure:"top"`
 }
 
 type Margins struct {
-	Bottom *int `mapstructure:"bottom"`
-	End    *int `mapstructure:"end"`
-	Start  *int `mapstructure:"start"`
-	Top    *int `mapstructure:"top"`
+	Bottom int `mapstructure:"bottom"`
+	End    int `mapstructure:"end"`
+	Start  int `mapstructure:"start"`
+	Top    int `mapstructure:"top"`
 }
 
 type Window struct {
 	Widget `mapstructure:",squash"`
-	Box    *Box `mapstructure:"box"`
+	Box    Box `mapstructure:"box"`
 }
 
 type Box struct {
 	BoxWidget `mapstructure:",squash"`
-	Scroll    *Scroll        `mapstructure:"scroll"`
+	Scroll    Scroll        `mapstructure:"scroll"`
 	AiScroll  AiScroll      `mapstructure:"ai_scroll"`
-	Revert    *bool          `mapstructure:"revert"`
-	Search    *SearchWrapper `mapstructure:"search"`
+	Revert    bool          `mapstructure:"revert"`
+	Search    SearchWrapper `mapstructure:"search"`
+	Bar       BarWrapper    `mapstructure:"bar"`
 }
 
 type AiScroll struct {
 	Widget           `mapstructure:",squash"`
-	Content          AiWrapper `mapstructure:"content"`
-	OverlayScrolling bool      `mapstructure:"overlay_scrolling"`
-	HScrollbarPolicy string    `mapstructure:"h_scrollbar_policy"`
-	VScrollbarPolicy string    `mapstructure:"v_scrollbar_policy"`
+	List             AiListWrapper `mapstructure:"list"`
+	OverlayScrolling bool          `mapstructure:"overlay_scrolling"`
+	HScrollbarPolicy string        `mapstructure:"h_scrollbar_policy"`
+	VScrollbarPolicy string        `mapstructure:"v_scrollbar_policy"`
 }
 
-type AiWrapper struct {
-	Widget `mapstructure:",squash"`
+type AiListWrapper struct {
+	BoxWidget `mapstructure:",squash"`
+	Item      LabelWidget `mapstructure:"item"`
 }
 
 type BarWrapper struct {
 	BoxWidget `mapstructure:",squash"`
-	Position  string          `mapstructure:"position"` // "start", "between" or "end"
+	Position  string          `mapstructure:"position"`
 	Entry     BarEntryWrapper `mapstructure:"entry"`
 }
 
@@ -145,28 +148,30 @@ type BarEntryWrapper struct {
 
 type Scroll struct {
 	Widget           `mapstructure:",squash"`
-	List             *ListWrapper `mapstructure:"list"`
-	OverlayScrolling *bool        `mapstructure:"overlay_scrolling"`
-	HScrollbarPolicy *string      `mapstructure:"h_scrollbar_policy"`
-	VScrollbarPolicy *string      `mapstructure:"v_scrollbar_policy"`
+	List             ListWrapper `mapstructure:"list"`
+	OverlayScrolling bool        `mapstructure:"overlay_scrolling"`
+	HScrollbarPolicy string      `mapstructure:"h_scrollbar_policy"`
+	VScrollbarPolicy string      `mapstructure:"v_scrollbar_policy"`
 }
 
 type SearchWrapper struct {
 	BoxWidget `mapstructure:",squash"`
-	Revert    *bool          `mapstructure:"revert"`
-	Input     *SearchWidget  `mapstructure:"input"`
+	Revert    bool          `mapstructure:"revert"`
+	Input     SearchWidget  `mapstructure:"input"`
 	Prompt    PromptWidget  `mapstructure:"prompt"`
-	Spinner   *SpinnerWidget `mapstructure:"spinner"`
+	Clear     ImageWidget   `mapstructure:"clear"`
+	Spinner   SpinnerWidget `mapstructure:"spinner"`
 }
 
 type PromptWidget struct {
 	LabelWidget `mapstructure:",squash"`
+	ImageWidget `mapstructure:",squash"`
 	Text        string `mapstructure:"text"`
+	Icon        string `mapstructure:"icon"`
 }
 
 type SearchWidget struct {
 	Widget `mapstructure:",squash"`
-	Icons  *bool `mapstructure:"icons"`
 }
 
 type SpinnerWidget struct {
@@ -174,15 +179,17 @@ type SpinnerWidget struct {
 }
 
 type ListWrapper struct {
-	Widget      `mapstructure:",squash"`
-	Item        *ListItemWidget `mapstructure:"item"`
+	AlwaysShow  bool           `mapstructure:"always_show"`
 	Grid        bool           `mapstructure:"grid"`
-	Orientation *string         `mapstructure:"orientation"`
-	MinHeight   *int            `mapstructure:"min_height"`
-	MinWidth    *int            `mapstructure:"min_width"`
-	MaxHeight   *int            `mapstructure:"max_height"`
-	MaxWidth    *int            `mapstructure:"max_width"`
-	AlwaysShow  *bool           `mapstructure:"always_show"`
+	Item        ListItemWidget `mapstructure:"item"`
+	MarkerColor string         `mapstructure:"marker_color"`
+	MaxHeight   int            `mapstructure:"max_height"`
+	MaxWidth    int            `mapstructure:"max_width"`
+	MinHeight   int            `mapstructure:"min_height"`
+	MinWidth    int            `mapstructure:"min_width"`
+	Orientation string         `mapstructure:"orientation"`
+	Placeholder LabelWidget    `mapstructure:"placeholder"`
+	Widget      `mapstructure:",squash"`
 }
 
 type ListItemWidget struct {
@@ -194,14 +201,15 @@ type ListItemWidget struct {
 }
 
 type ActivationLabelWidget struct {
-	LabelWidget `mapstructure:",squash"`
-	Overlay     bool `mapstructure:"overlay"`
+	LabelWidget  `mapstructure:",squash"`
+	Overlay      bool `mapstructure:"overlay"`
+	HideModifier bool `mapstructure:"hide_modifier"`
 }
 
 type TextWrapper struct {
 	BoxWidget `mapstructure:",squash"`
-	Label     *LabelWidget `mapstructure:"label"`
-	Revert    *bool        `mapstructure:"revert"`
-	Sub       *LabelWidget `mapstructure:"sub"`
+	Label     LabelWidget `mapstructure:"label"`
+	Revert    bool        `mapstructure:"revert"`
+	Sub       LabelWidget `mapstructure:"sub"`
 }
 ```
