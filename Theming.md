@@ -1,4 +1,4 @@
-Walker has support for custom theming. Themes are separated into 2 files: a layout file and a style file, f.e. "kanagawa.json" and "kanagawa.css"
+Walker has support for custom theming. Themes are separated into 2 files: a layout file and a style file, f.e. "kanagawa.json" and "kanagawa.css". If not present, the default css/layout will be used.
 
 Default themes will be written to `~/.config/walker/themes/` so you can use those for reference.
 
