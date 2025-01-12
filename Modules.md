@@ -292,7 +292,7 @@ and ofc `chmod +x` the script.
 ```go
 type Translation struct {
 	GeneralModule `koanf:",squash"`
-	Providers     []string `koanf:"providers"`
+	Provider      string `koanf:"provider"`
 }
 ```
 
