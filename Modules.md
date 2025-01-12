@@ -298,6 +298,11 @@ type Translation struct {
 
 Right now the only provider is "googlefree". Others might be added in the future.
 
+### Providers
+- google (free): `googlefree`
+- deepl (free, required api key `DEEPL_AUTH_KEY`): `deeplfree`
+
+
 ### Usage
 - `<query>` => translate `<query>` to setup locale
 - `<src>><query>` => f.e. `de>hallo` => translate `hallo` to setup locale
