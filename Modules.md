@@ -287,3 +287,20 @@ walker -n --modules xdphpicker
 
 and ofc `chmod +x` the script.
 
+## Translation
+
+```go
+type Translation struct {
+	GeneralModule `koanf:",squash"`
+	Providers     []string `koanf:"providers"`
+}
+```
+
+Right now the only provider is "googlefree". Others might be added in the future.
+
+### Usage
+- `<query>` => translate `<query>` to setup locale
+- `<src>><query>` => f.e. `de>hallo` => translate `hallo` to setup locale
+- `<query>><dest>` => f.e. `hallo>fr` => translate `hallo` to french
+- `<src>><query>><dest>` => f.e. `de>hallo>fr` => translate `hallo` from `de` to `fr`
+
