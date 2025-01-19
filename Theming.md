@@ -2,6 +2,8 @@ Walker has support for custom theming. Themes are separated into 2 files: a layo
 
 Default themes will be written to `~/.config/walker/themes/` so you can use those for reference.
 
+Walker will detect gsettings `color-scheme` and set `dark` or `light` class on `#window` if the setting contains `dark`/`light`.
+
 ```go
 type UI struct {
 	Anchors         Anchors `mapstructure:"anchors"`
