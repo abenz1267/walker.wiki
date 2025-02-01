@@ -1,5 +1,7 @@
 Config can be written in toml, json or yaml. Walker will fallback to `/etc/xdg/walker` for config, if `~/.config/walker` isn't present.
 
+You can run `walker -C` or `walker --createuserconfig` to generate the default config in `$XDG_CONFIG_HOME/walker`.
+
 All config options:
 
 ```go
