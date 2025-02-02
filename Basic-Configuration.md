@@ -6,29 +6,29 @@ All config options:
 
 ```go
 type Config struct {
-	ActivationMode      ActivationMode `mapstructure:"activation_mode"`
-	AsWindow            bool           `mapstructure:"as_window"`
-	Bar                 Bar            `mapstructure:"bar"`
-	Builtins            Builtins       `mapstructure:"builtins"`
-	CloseWhenOpen       bool           `mapstructure:"close_when_open"`
-	DisableClickToClose bool           `mapstructure:"disable_click_to_close"`
-	Keys                Keys           `mapstructure:"keys"`
-	Disabled            []string       `mapstructure:"disabled"`
-	Events              Events         `mapstructure:"events"`
-	ForceKeyboardFocus  bool           `mapstructure:"force_keyboard_focus"`
-	HotreloadTheme      bool           `mapstructure:"hotreload_theme"`
-	IgnoreMouse         bool           `mapstructure:"ignore_mouse"`
-	AppLaunchPrefix     string         `mapstructure:"app_launch_prefix"`
-	List                List           `mapstructure:"list"`
-	Locale              string         `mapstructure:"locale"`
-	Monitor             string         `mapstructure:"monitor"`
-	Plugins             []Plugin       `mapstructure:"plugins"`
-	Search              Search         `mapstructure:"search"`
-	Terminal            string         `mapstructure:"terminal"`
-	TerminalTitleFlag   string         `mapstructure:"terminal_title_flag"`
-	Theme               string         `mapstructure:"theme"`
-	ThemeBase           []string       `mapstructure:"theme_base"`
-	Timeout             int            `mapstructure:"timeout"`
+	ActivationMode      ActivationMode `koanf:"activation_mode"`
+	AsWindow            bool           `koanf:"as_window"`
+	Bar                 Bar            `koanf:"bar"`
+	Builtins            Builtins       `koanf:"builtins"`
+	CloseWhenOpen       bool           `koanf:"close_when_open"`
+	DisableClickToClose bool           `koanf:"disable_click_to_close"`
+	Keys                Keys           `koanf:"keys"`
+	Disabled            []string       `koanf:"disabled"`
+	Events              Events         `koanf:"events"`
+	ForceKeyboardFocus  bool           `koanf:"force_keyboard_focus"`
+	HotreloadTheme      bool           `koanf:"hotreload_theme"`
+	IgnoreMouse         bool           `koanf:"ignore_mouse"`
+	AppLaunchPrefix     string         `koanf:"app_launch_prefix"`
+	List                List           `koanf:"list"`
+	Locale              string         `koanf:"locale"`
+	Monitor             string         `koanf:"monitor"`
+	Plugins             []Plugin       `koanf:"plugins"`
+	Search              Search         `koanf:"search"`
+	Terminal            string         `koanf:"terminal"`
+	TerminalTitleFlag   string         `koanf:"terminal_title_flag"`
+	Theme               string         `koanf:"theme"`
+	ThemeBase           []string       `koanf:"theme_base"`
+	Timeout             int            `koanf:"timeout"`
 }
 
 type Keys struct {
@@ -68,22 +68,24 @@ type BarEntry struct {
 }
 
 type Builtins struct {
-	Applications   Applications   `mapstructure:"applications"`
-	AI             AI             `mapstructure:"ai"`
-	Bookmarks      Bookmarks      `mapstructure:"bookmarks"`
-	Calc           Calc           `mapstructure:"calc"`
-	Clipboard      Clipboard      `mapstructure:"clipboard"`
-	Commands       Commands       `mapstructure:"commands"`
-	CustomCommands CustomCommands `mapstructure:"custom_commands"`
-	Dmenu          Dmenu          `mapstructure:"dmenu"`
-	Emojis         Emojis         `mapstructure:"emojis"`
-	Finder         Finder         `mapstructure:"finder"`
-	Runner         Runner         `mapstructure:"runner"`
-	SSH            SSH            `mapstructure:"ssh"`
-	Switcher       Switcher       `mapstructure:"switcher"`
-	Symbols        Symbols        `mapstructure:"symbols"`
-	Websearch      Websearch      `mapstructure:"websearch"`
-	Windows        Windows        `mapstructure:"windows"`
+	Applications   Applications   `koanf:"applications"`
+	AI             AI             `koanf:"ai"`
+	Bookmarks      Bookmarks      `koanf:"bookmarks"`
+	Calc           Calc           `koanf:"calc"`
+	Clipboard      Clipboard      `koanf:"clipboard"`
+	Commands       Commands       `koanf:"commands"`
+	CustomCommands CustomCommands `koanf:"custom_commands"`
+	Dmenu          Dmenu          `koanf:"dmenu"`
+	Emojis         Emojis         `koanf:"emojis"`
+	Finder         Finder         `koanf:"finder"`
+	Runner         Runner         `koanf:"runner"`
+	SSH            SSH            `koanf:"ssh"`
+	Switcher       Switcher       `koanf:"switcher"`
+	Symbols        Symbols        `koanf:"symbols"`
+	Websearch      Websearch      `koanf:"websearch"`
+	Windows        Windows        `koanf:"windows"`
+	XdphPicker     XdphPicker     `koanf:"xdph_picker"`
+	Translation    Translation    `koanf:"translation"`
 }
 
 type ActivationMode struct {
@@ -94,16 +96,20 @@ type ActivationMode struct {
 }
 
 type Search struct {
-	Delay           int    `mapstructure:"delay"`
-	Placeholder     string `mapstructure:"placeholder"`
-	ResumeLastQuery bool   `mapstructure:"resume_last_query"`
+	ArgumentDelimiter string `koanf:"argument_delimiter"`
+	Delay             int    `koanf:"delay"`
+	Placeholder       string `koanf:"placeholder"`
+	ResumeLastQuery   bool   `koanf:"resume_last_query"`
 }
 
 type List struct {
-	Cycle               bool `mapstructure:"cycle"`
-	MaxEntries          int  `mapstructure:"max_entries"`
-	ShowInitialEntries  bool `mapstructure:"show_initial_entries"`
-	SingleClick         bool `mapstructure:"single_click"`
-	VisibilityThreshold int  `mapstructure:"visibility_threshold"`
+	Cycle               bool   `koanf:"cycle"`
+	DynamicSub          bool   `koanf:"dynamic_sub"`
+	KeyboardScrollStyle string `koanf:"keyboard_scroll_style"`
+	MaxEntries          int    `koanf:"max_entries"`
+	Placeholder         string `koanf:"placeholder"`
+	ShowInitialEntries  bool   `koanf:"show_initial_entries"`
+	SingleClick         bool   `koanf:"single_click"`
+	VisibilityThreshold int    `koanf:"visibility_threshold"`
 }
 ```
