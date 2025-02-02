@@ -4,38 +4,36 @@ Description about specific modules will be found in their according sub-section
 
 ```go
 type GeneralModule struct {
-	AutoSelect         bool        `mapstructure:"auto_select"`
-	Blacklist          []Blacklist `mapstructure:"blacklist"`
-	Delay              int         `mapstructure:"delay"`
-	EagerLoading       bool        `mapstructure:"eager_loading"`
-	History            bool        `mapstructure:"history"`
-	Icon               string      `mapstructure:"icon"`
-	KeepSort           bool        `mapstructure:"keep_sort"`
-	MinChars           int         `mapstructure:"min_chars"`
-	Name               string      `mapstructure:"name"`
-	Placeholder        string      `mapstructure:"placeholder"`
-	Prefix             string      `mapstructure:"prefix"`
-	Refresh            bool        `mapstructure:"refresh"`
-	ShowIconWhenSingle bool        `mapstructure:"show_icon_when_single"`
-	ShowSubWhenSingle  bool        `mapstructure:"show_sub_when_single"`
-	SwitcherOnly       bool        `mapstructure:"switcher_only"`
-	Theme              string      `mapstructure:"theme"`
-	ThemeBase          []string    `mapstructure:"theme_base"`
-	Typeahead          bool        `mapstructure:"typeahead"`
-	Weight             int         `mapstructure:"weight"`
-
-	// internal
-	HasInitialSetup bool `mapstructure:"-"`
-	IsSetup         bool `mapstructure:"-"`
+	AutoSelect         bool        `koanf:"auto_select"`
+	Blacklist          []Blacklist `koanf:"blacklist"`
+	Delay              int         `koanf:"delay"`
+	EagerLoading       bool        `koanf:"eager_loading"`
+	ExternalConfig     bool        `koanf:"external_config"`
+	Hidden             bool        `koanf:"hidden"`
+	History            bool        `koanf:"history"`
+	HistoryBlacklist   []Blacklist `koanf:"history_blacklist"`
+	Icon               string      `koanf:"icon"`
+	KeepSort           bool        `koanf:"keep_sort"`
+	MinChars           int         `koanf:"min_chars"`
+	Name               string      `koanf:"name"`
+	OnSelect           string      `koanf:"on_select"`
+	OutputPlaceholder  string      `koanf:"output_placeholder"`
+	Placeholder        string      `koanf:"placeholder"`
+	Prefix             string      `koanf:"prefix"`
+	Refresh            bool        `koanf:"refresh"`
+	ShowIconWhenSingle bool        `koanf:"show_icon_when_single"`
+	ShowSubWhenSingle  bool        `koanf:"show_sub_when_single"`
+	SwitcherOnly       bool        `koanf:"switcher_only"`
+	Theme              string      `koanf:"theme"`
+	ThemeBase          []string    `koanf:"theme_base"`
+	Typeahead          bool        `koanf:"typeahead"`
+	Weight             int         `koanf:"weight"`
 }
 
 type Blacklist struct {
 	Regexp string `mapstructure:"regexp"`
 	Label  bool   `mapstructure:"label"`
 	Sub    bool   `mapstructure:"sub"`
-
-	// internal
-	Reg *regexp.Regexp `mapstructure:"-"`
 }
 ```
 
@@ -43,12 +41,12 @@ type Blacklist struct {
 
 ```go
 type Applications struct {
-	GeneralModule `mapstructure:",squash"`
-	Actions       ApplicationActions `mapstructure:"actions"`
-	Cache         bool               `mapstructure:"cache"`
-	ContextAware  bool               `mapstructure:"context_aware"`
-	PrioritizeNew bool               `mapstructure:"prioritize_new"`
-	ShowGeneric   bool               `mapstructure:"show_generic"`
+	GeneralModule `koanf:",squash"`
+	Actions       ApplicationActions `koanf:"actions"`
+	Cache         bool               `koanf:"cache"`
+	ContextAware  bool               `koanf:"context_aware"`
+	PrioritizeNew bool               `koanf:"prioritize_new"`
+	ShowGeneric   bool               `koanf:"show_generic"`
 }
 
 type ApplicationActions struct {
@@ -62,19 +60,21 @@ type ApplicationActions struct {
 
 ```go
 type AI struct {
-	GeneralModule `mapstructure:",squash"`
-	Anthropic     Anthropic `mapstructure:"anthropic"`
+	GeneralModule `koanf:",squash"`
+	Anthropic     Anthropic `koanf:"anthropic"`
 }
 
 type Anthropic struct {
-	Model     string   `mapstructure:"model"`
-	MaxTokens int      `mapstructure:"max_tokens"`
-	Prompts   []Prompt `mapstructure:"prompts"`
+	Prompts []AnthropicPrompt `koanf:"prompts"`
 }
 
-type Prompt struct {
-	Label  string `mapstructure:"label"`
-	Prompt string `mapstructure:"prompt"`
+type AnthropicPrompt struct {
+	Model            string  `koanf:"model"`
+	MaxTokens        int     `koanf:"max_tokens"`
+	Temperature      float64 `koanf:"temperature"`
+	Label            string  `koanf:"label"`
+	Prompt           string  `koanf:"prompt"`
+	SingleModuleOnly bool    `koanf:"single_module_only"`
 }
 ```
 
@@ -82,22 +82,24 @@ In order to use the AI module, you need a valid Anthropic API key set as an enva
 
 You can set various prompts in your config, f.e.:
 
-```json
-    "ai": {
-      "switcher_only": false,
-      "anthropic": {
-        "prompts": [
-          {
-            "label": "Go Dev",
-            "prompt": "You are a seasoned Go developer. Keep your answers short and precise."
-          },
-          {
-            "label": "Assistant",
-            "prompt": "You are a helpful general assistant. Keep your answers short and precise."
-          }
-        ]
-      }
-    },
+```toml
+external_config = true
+switcher_only = false
+system_info = ""
+
+[[anthropic.prompts]]
+model = "claude-3-5-sonnet-20241022"
+temperature = 1
+max_tokens = 1_000
+label = "Go Dev"
+prompt = "You are a seasoned Go developer. Keep your answers short and precise."
+
+[[anthropic.prompts]]
+model = "claude-3-5-sonnet-20241022"
+temperature = 1
+max_tokens = 1_000
+label = "Java Dev"
+prompt = "You are a seasoned Java developer. Keep your answers short and precise."
 ```
 
 Upon selecting a prompt, you can simply start chatting. See keybinds on the readme.
@@ -138,9 +140,12 @@ type BookmarkEntry struct {
 
 ```go
 type Clipboard struct {
-	GeneralModule `mapstructure:",squash"`
-	ImageHeight   int `mapstructure:"image_height"` // height of images in the clipboard
-	MaxEntries    int `mapstructure:"max_entries"` // max. amount of entries
+	GeneralModule     `koanf:",squash"`
+	AvoidLineBreaks   bool   `koanf:"avoid_line_breaks"`
+	ImageHeight       int    `koanf:"image_height"`
+	MaxEntries        int    `koanf:"max_entries"`
+	Exec              string `koanf:"exec"`
+	AlwaysPutNewOnTop bool   `koanf:"always_put_new_on_top"`
 }
 ```
 
@@ -163,10 +168,13 @@ type CustomCommands struct {
 }
 
 type CustomCommand struct {
-	Name     string `mapstructure:"name"`
-	Cmd      string `mapstructure:"cmd"`
-	CmdAlt   string `mapstructure:"cmd_alt"`
-	Terminal bool   `mapstructure:"terminal"`
+	Cmd               string   `koanf:"cmd"`
+	CmdAlt            string   `koanf:"cmd_alt"`
+	Env               []string `koanf:"env"`
+	Name              string   `koanf:"name"`
+	Path              string   `koanf:"path"`
+	Terminal          bool     `koanf:"terminal"`
+	TerminalTitleFlag string   `koanf:"terminal_title_flag"`
 }
 ```
 
@@ -174,8 +182,10 @@ type CustomCommand struct {
 
 ```go
 type Emojis struct {
-	GeneralModule `mapstructure:",squash"`
-	ShowUnqualified bool `mapstructure:"show_unqualified"`
+	GeneralModule   `koanf:",squash"`
+	Exec            string `koanf:"exec"`
+	ExecAlt         string `koanf:"exec_alt"`
+	ShowUnqualified bool   `koanf:"show_unqualified"`
 }
 ```
 
@@ -183,9 +193,12 @@ type Emojis struct {
 
 ```go
 type Finder struct {
-	GeneralModule   `mapstructure:",squash"`
-	IgnoreGitIgnore bool `mapstructure:"ignore_gitignore"`
-	Concurrency     int  `mapstructure:"concurrency"`
+	GeneralModule   `koanf:",squash"`
+	CmdAlt          string `koanf:"cmd_alt"`
+	UseFD           bool   `koanf:"use_fd"`
+	IgnoreGitIgnore bool   `koanf:"ignore_gitignore"`
+	Concurrency     int    `koanf:"concurrency"`
+	PreviewImages   bool   `koanf:"preview_images"`
 }
 ```
 
@@ -193,11 +206,12 @@ type Finder struct {
 
 ```go
 type Runner struct {
-	GeneralModule `mapstructure:",squash"`
-	ShellConfig   string   `mapstructure:"shell_config"` // location of your shell config
-	Excludes      []string `mapstructure:"excludes"` // exlude from entries
-	Includes      []string `mapstructure:"includes"` // exclusive list of entries
-	GenericEntry  bool     `mapstructure:"generic_entry"` // display generic entry to run anything
+	GeneralModule `koanf:",squash"`
+	Excludes      []string `koanf:"excludes"`
+	Includes      []string `koanf:"includes"`
+	ShellConfig   string   `koanf:"shell_config"`
+	GenericEntry  bool     `koanf:"generic_entry"`
+	UseFD         bool     `koanf:"use_fd"`
 }
 ```
 
