@@ -36,6 +36,13 @@ type Blacklist struct {
 	Sub    bool   `mapstructure:"sub"`
 }
 ```
+## Hyprland Keybinds
+```go
+type HyprlandKeybinds struct {
+	GeneralModule `koanf:",squash"`
+	Path          string `koanf:"path"` // hyprland config path
+}
+```
 
 ## Applications
 
