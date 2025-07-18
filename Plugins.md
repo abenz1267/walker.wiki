@@ -145,3 +145,45 @@ label = "Lock Screen"
       "matching": 1
     }
 ```
+
+## Single-File Plugins
+
+Plugins can also be placed in `~/.config/walker/plugins`, f.e:
+
+```bash
+#!/bin/bash
+
+info() {
+    echo 'placeholder = "Wallpapers"
+name = "wallpapers"
+switcher_only = true
+parser = "kv"
+src_once = "yes"
+theme = "wallpapers"
+theme_base = ["samurai"]'
+}
+
+entries() {
+Sel=$(find -L "/home/andrej/Documents/ArchInstall/wallpapers/" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.gif" -o -iname "*.webp" \))
+
+while IFS= read -r path; do
+    echo "label=${path##*/};exec=swww img $path -t none;wal -t -s -i $path && killall -SIGUSR2 waybar && swaync-client -rs;image=$path;recalculate_score=true;value=$path"
+done <<< "$Sel"
+}
+
+# Main script execution
+case "$1" in
+    info)
+        info
+        ;;
+    entries)
+        entries
+        ;;
+    *)
+        echo "Usage: $0 {info|entries}"
+        exit 1
+        ;;
+esac
+```
+
+This can be anything executable, or Javasript or Lua. It just needs to provide 2 functions: `info` and `entries`. So `yourplugin info` and `yourplugin entries`.
